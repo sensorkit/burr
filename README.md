@@ -1,6 +1,6 @@
 # Burr
 
-[![CI](https://github.com/zgazak/burr/actions/workflows/ci.yml/badge.svg)](https://github.com/zgazak/burr/actions/workflows/ci.yml)
+[![CI](https://github.com/sensorkit/burr/actions/workflows/ci.yml/badge.svg)](https://github.com/sensorkit/burr/actions/workflows/ci.yml)
 
 Taking the grind out of calibration.
 
