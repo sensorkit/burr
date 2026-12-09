@@ -100,13 +100,13 @@ tag: check-clean-tree check-tag-free ## git tag v<version> from pyproject.toml a
 	git tag v$(VERSION)
 	git push origin v$(VERSION)
 
-publish-test: check-clean-tree build ## Build + upload to TestPyPI (token from ~/.pypirc)
+publish-test: check-clean-tree test build ## Build + upload to TestPyPI (token from ~/.pypirc)
 	uvx twine upload --repository testpypi dist/*
 
 # Publish to PyPI. Guarded: refuses on a dirty tree or an already-published
-# version, and always rebuilds from scratch. PyPI uploads are irreversible
+# version, runs the test suite, and always rebuilds from scratch. PyPI uploads are irreversible
 # per version - bump pyproject.toml first.
-publish: check-clean-tree check-version-unpublished build ## Guarded upload to PyPI (token from ~/.pypirc)
+publish: check-clean-tree check-version-unpublished test build ## Guarded upload to PyPI (token from ~/.pypirc)
 	uvx twine upload dist/*
 
 ###################
